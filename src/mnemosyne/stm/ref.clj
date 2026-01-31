@@ -1,6 +1,7 @@
 (ns mnemosyne.stm.ref
   (:require [mnemosyne.persistence.store :as store]
-            [clojure.pprint :as pp]))
+            [clojure.pprint :as pp]
+            [mnemosyne.repl.state :as state]))
 
 (defprotocol IMnemosyneRef
   (ref-id [this] "Returns the unique persistence ID of the ref")
@@ -35,4 +36,8 @@
 (defn ref-persist! 
   "Force persist the ref's current state to disk."
   [m-ref]
-  (store/persist-ref (:state m-ref) (str (:id m-ref))))
+  (let [branch @state/current-branch
+        namespaced-id (if branch 
+                        (str "heads/" branch "/" (:id m-ref))
+                        (str (:id m-ref)))]
+    (store/persist-ref (:state m-ref) namespaced-id)))

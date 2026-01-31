@@ -40,6 +40,13 @@
       (restore-node data)
       data)))
 
+;; Injected dependency to avoid cyclic require
+;; Ideally this should be passed in, but for MVP we use dynamic lookup or just assume refs are global
+;; and branches are managed by metadata.
+;; Better: Let's assume store.clj is low level.
+;; mnemosyne.stm.ref/ref-persist! is the caller.
+;; Let's patch store.clj to allow passing an overrides name?
+
 (defn persist-ref 
   "Persists the state of a Ref/Atom and updates the named reference pointer."
   [ref-obj ref-name]
