@@ -1,0 +1,16 @@
+{:paths ["src" "resources"]
+ :deps {org.clojure/clojure {:mvn/version "1.11.1"}
+        org.clojure/core.async {:mvn/version "1.6.681"}
+        ;; Persistence
+        com.h2database/h2-mvstore {:mvn/version "2.2.224"}
+        ;; STM/Consensus (lightweight alternatives to heavy frameworks)
+        ;; (implement Raft from scratch in consensus.clj)
+        ;; Networking
+        org.zeromq/jeromq {:mvn/version "0.3.0"}
+        ;; Terminal UI
+        clojure-lanterna/clojure-lanterna {:mvn/version "0.9.7"}
+        ;; Testing
+        org.clojure/test.check {:mvn/version "1.1.1"}}
+ :aliases {:test {:extra-paths ["test"]
+                  :main-opts ["-m" "cognitect.test-runner"]
+                  :exec-fn cognitect.test-runner.api/test}}}
