@@ -28,7 +28,11 @@
   "Creates a new persisted ref. 
    If ID exists on disk, loads it. Otherwise initializes with val."
   ([id initial-val]
-   (let [loaded (store/restore-ref id)]
+   (let [branch @state/current-branch
+         namespaced-id (if branch 
+                         (str "heads/" branch "/" id)
+                         (str id))
+         loaded (store/restore-ref namespaced-id)]
      (->MnemosyneRef id (atom (or loaded initial-val)))))
   ([initial-val]
    (create-ref (java.util.UUID/randomUUID) initial-val)))
