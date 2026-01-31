@@ -1,0 +1,1 @@
+[:command {:op :set, :key "foo", :val "bar"} :index 0 :term 1]
