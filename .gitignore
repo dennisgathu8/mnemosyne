@@ -1,0 +1,12 @@
+# Clojure
+.cpcache/
+.nrepl-port
+classes/
+target/
+
+# Mnemosyne State
+data/
+*.log
+
+# System
+.DS_Store
